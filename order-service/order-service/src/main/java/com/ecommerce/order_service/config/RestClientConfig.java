@@ -9,10 +9,10 @@ import org.springframework.web.client.RestClient;
 public class RestClientConfig {
 
     @Bean
-    public RestClient productRestClient() {
+    public RestClient productRestClient(ProductServiceProperties properties) {
 
         return RestClient.builder()
-                .baseUrl("http://localhost:8081")
+                .baseUrl(properties.getUrl())
                 .build();
     }
 }
