@@ -1,42 +1,39 @@
 package com.ecommerce.product_service.service;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import org.springframework.stereotype.Service;
 
 import com.ecommerce.product_service.model.Product;
+import com.ecommerce.product_service.repository.ProductRepository;
 
 @Service
 public class ProductService {
 
-    private final Map<Long, Product> products = new HashMap<>();
+    private final ProductRepository productRepository;
 
-    public ProductService() {
-        products.put(1L,
-                new Product(1L, "MacBook Air", 1200, 10));
-
-        products.put(2L,
-                new Product(2L, "iPhone", 999, 5));
-
-        products.put(3L,
-                new Product(3L, "iPad", 799, 0));
+    public ProductService(ProductRepository productRepository) {
+        this.productRepository = productRepository;
     }
 
     public List<Product> getAllProducts() {
-        return new ArrayList<>(products.values());
+
+        // Product product = new Product();
+        List<Product> products = productRepository.findAll();
+        return products;
     }
 
     public Product getProductById(Long id) {
-        return products.get(id);
+        return productRepository.findById(id).orElse(null);
+    }
+
+    public Product createProduct(Product product) {
+        return productRepository.save(product);
     }
 
     public boolean isAvailable(Long id) {
-        Product product = products.get(id);
+        Product product = getProductById(id);
 
-        return product != null &&
-                product.getAvailableQuantity() > 0;
+        return product != null && product.getAvailableQuantity() > 0;
     }
 }
